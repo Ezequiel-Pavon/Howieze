@@ -1,71 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FAQ - Howieze</title>
-    <link rel="stylesheet" href="../style/index.css" />
-    <link rel="icon" href="../img/Spartan.ico" type="image/x-icon" />
-    <style>
-      .faq-content {
-        max-width: 800px;
-        margin: 40px auto;
-        padding: 20px;
-      }
-    </style>
-  </head>
-  <body class="body">
-    <button id="lang-toggle" class="language-toggle" type="button" aria-label="Toggle language">ES / EN</button>
-    <main class="page-content">
-      <div class="faq-content">
-      <b data-i18n="faqTitle">FAQ</b>
-      <br />
-      <br />
-      <span data-i18n="faqAgeLabel">edad:</span>
-      <br />
-      21
-      <br />
-      <span data-i18n="faqBirthdayLabel">cumpleaños</span>
-      <br />
-      13/09/2004
-      <br />
-      <span data-i18n="faqOriginLabel">¿de dónde eres?</span>
-      <br />
-      Buenos Aires City, ARG
-      <br />
-      <span data-i18n="faqMajorLabel">carrera:</span>
-      <br />
-      Tecnico Programador 
-      (Técnico Programdor) -- ingeniería mecánica y analista programador
-      <br />
-      <span data-i18n="faqWhoLabel">¿quién eres?</span>
-      <br />
-      un coronado de gloria
-      <br />
-      <!--<span data-i18n="faqWhyLabel">¿por qué empezaste en YouTube?</span>
-      <br />
-      .....
-      <br />
-      <br />
-      <span data-i18n="faqStudyLabel">estudiar:</span>
-      <br />
-      <span data-i18n="faqStudyAnswerLabel">¿cómo estudio mejor?</span>
-      <br />
-      <span data-i18n="faqText">Practicar constantemente, yo todavía lo aplico, pero es lo que me ha dado mejores resultados.</span>
-      <br />
-      <br />
-      <span data-i18n="faqThanks">¡gracias!</span>
-    </div>-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style/index.css">
+  <link rel="icon" href="../img/Spartan.ico" type="image/x-icon">
+  <title data-i18n-title="pageTitleFaq">Preguntas - Howieze</title>
+</head>
+<body class="body internal-page">
+  <div class="site-wrap">
+    <header class="retro-header">
+      <div class="header-info">
+        <button id="lang-toggle" class="language-toggle" type="button" aria-label="Cambiar idioma"><span>ES / EN</span></button>
+      </div>
+    </header>
 
-    </main>
-    <div class="copyright">
-      <a href="https://www.youtube.com/@howieze">© Howieze 2026</a>
+    <div class="retro-layout">
+      <aside class="side-nav">
+        <h2>Eduardo Pavon</h2>
+        <nav aria-label="Navegacion principal">
+          <a href="home.html" data-i18n="homeLink">Inicio</a>
+          <a href="about.html" data-i18n="aboutLink">Sobre mi</a>
+          <a href="gear.html" data-i18n="gearLink">Equipo</a>
+          <a class="selected" href="faq.html" data-i18n="faqLink">Preguntas</a>
+          <a href="contact.html" data-i18n="contactLink">Contacto</a>
+        </nav>
+      </aside>
+
+      <main class="main-column internal-content">
+        <p class="page-kicker" data-i18n="faqKicker">faq / preguntas</p>
+        <section class="faq-content" aria-labelledby="faq-title">
+          <h1 id="faq-title" data-i18n="faqTitle">Preguntas frecuentes</h1>
+          <span data-i18n="faqAgeLabel">edad:</span><br>
+          21<br>
+          <span data-i18n="faqBirthdayLabel">cumpleaños</span><br>
+          13/09/2004<br>
+          <span data-i18n="faqOriginLabel">¿de dónde eres?</span><br>
+          Buenos Aires City, ARG<br>
+          <span data-i18n="faqMajorLabel">carrera:</span><br>
+          Técnico Programador — ingeniería mecánica y analista programador<br>
+          <span data-i18n="faqWhoLabel">¿quién eres?</span><br>
+          un coronado de gloria
+        </section>
+      </main>
     </div>
-
-    <div class="home_link">
-      <a href="home.html" data-i18n="homeLink">home</a>
-    </div>
-
-    <script src="../script.js"></script>
-  </body>
+  </div>
+  <script src="../script.js"></script>
+</body>
 </html>

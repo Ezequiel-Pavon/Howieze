@@ -1,85 +1,50 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="../style/index.css" />
-    <link rel="icon" href="../img/Spartan.ico" type="image/x-icon" />
-    <title>Howieze</title>
-    <style>
-      .container {
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-height: 80vh;
-      }
-
-      .made-by {
-        margin: 0 0 8px;
-        font-size: 0.95rem;
-        font-weight: 700;
-        color: #333;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        opacity: 0.85;
-      }
-
-      .title {
-        margin: 0 0 16px;
-        font-size: 2.2rem;
-        line-height: 1.1;
-        letter-spacing: 0.02em;
-      }
-
-      .timer-row {
-        display: flex;
-        align-items: baseline;
-        gap: 8px;
-      }
-
-      .subtitle {
-        margin: 0;
-        font-size: 1pc;
-      }
-
-      .hero-image {
-        height: 400px;
-        max-width: 100%;
-      }
-    </style>
-  </head>
-  <body class="body">
-    <button id="lang-toggle" class="language-toggle" type="button" aria-label="Toggle language">ES / EN</button>
-    <main class="page-content">
-      <div class="container">
-      <p class="made-by" data-i18n="madeBy">made by</p>
-      <h1 class="title" data-i18n="title">Eduardo Howard Ezequiel Pavón</h1>
-      <img class="hero-image" src="../img/ChangeTheWorld/Manuel Esteve Guerrero.jpg" alt="Manuel Esteve Guerrero" />
-      <div class="timer-row">
-        <h3 class="subtitle" data-i18n="subtitle">Time in Argentina:</h3>
-        <div id="reloj"></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sitio personal de Eduardo Howard Ezequiel Pavon.">
+  <link rel="stylesheet" href="../style/index.css">
+  <link rel="icon" href="../img/Spartan.ico" type="image/x-icon">
+  <title data-i18n-title="pageTitleHome">Howieze - sitio personal</title>
+</head>
+<body class="home-page retro-site">
+  <div class="site-wrap">
+    <header class="retro-header">
+      <div class="header-info">
+        <button id="lang-toggle" class="language-toggle" type="button" aria-label="Cambiar idioma"><span>ES / EN</span></button>
       </div>
-    </div>
+    </header>
 
-    </main>
-    <div class="copyright">
-      <a href="https://www.youtube.com/@howieze">© Howieze 2026</a>
-    </div>
+    <div class="retro-layout">
+      <aside class="side-nav">
+        <h2>Eduardo Pavon</h2>
+        <nav aria-label="Navegacion principal">
+          <a class="selected" href="home.html" data-i18n="homeLink">Inicio</a>
+          <a href="about.html" data-i18n="aboutLink">Sobre mi</a>
+          <a href="gear.html" data-i18n="gearLink">Equipo</a>
+          <a href="faq.html" data-i18n="faqLink">Preguntas</a>
+          <a href="contact.html" data-i18n="contactLink">Contacto</a>
+        </nav>
+      </aside>
 
-      <div class="footerlinks">
-      <a href="about.html" data-i18n="aboutLink">About</a>
-      //
-      <a href="blog.html" data-i18n="blogLink">Blog</a>
-      //
-      <!--<a href="gear.html" data-i18n="gearLink">Gear</a>-->
-      <!--//-->
-      <!--<a href="faq.html" data-i18n="faqLink">FAQ</a>--->
-      <!--//-->
-      <a href="contact.html" data-i18n="contactLink">Contact</a>
+      <main class="main-column">
+        <p class="page-kicker" data-i18n="homeKicker">home / inicio</p>
+        <figure class="feature-figure">
+          <img class="hero-image" src="../img/home by Peter Aldington.jpg" alt="Imagen destacada del sitio" data-i18n-alt="homeImageAlt">
+          <figcaption>
+            <span data-i18n="homeRights">Los derechos de esta imagen pertenecen a </span><a href="https://www.turnend.org.uk/peter-aldrington" target="_blank" rel="noopener noreferrer" data-i18n="peterName">Peter Aldington</a>
+          </figcaption>
+        </figure>
+        <div class="home-columns">
+          <section>
+            <h2 data-i18n="localTime">Hora local · Buenos Aires</h2>
+            <p id="reloj" class="clock" aria-live="polite"></p>
+          </section>
+        </div>
+      </main>
     </div>
-
-    <script src="../script.js"></script>
-  </body>
+  </div>
+  <script src="../script.js"></script>
+</body>
 </html>

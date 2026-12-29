@@ -1,4 +1,4 @@
-// Actualiza el reloj de la portada con la hora actual.
+﻿// Actualiza el reloj de la portada con la hora actual.
 function actualizarHora() {
   const reloj = document.getElementById("reloj");
   if (!reloj) return;
@@ -76,10 +76,47 @@ if (reloj) {
 // Textos traducidos para el cambio de idioma.
 const translations = {
   es: {
-    title: "Eduardo Howard Ezequiel Pavón",
+    title: "Eduardo Howard Ezequiel Pavon",
     subtitle: "Hora en Argentina:",
+    pageTitleHome: "Howieze - sitio personal",
+    pageTitleAbout: "Sobre mí - Howieze",
+    pageTitleGear: "Equipo - Howieze",
+    pageTitleFaq: "Preguntas - Howieze",
+    pageTitleContact: "Contacto - Howieze",
+    homeKicker: "home / inicio",
+    homeRights: "Los derechos de esta imagen pertenecen a ",
+    peterName: "Peter Aldington",
+    homeImageAlt: "Imagen destacada del sitio",
+    localTime: "Hora local · Buenos Aires",
+    aboutKicker: "about / sobre mí",
+    aboutTitle: "Sobre mí",
+    aboutImageAlt: "Eduardo Howard",
+    gearKicker: "gear / equipo",
+    gearPageTitle: "Equipo",
+    gearElectronics: "Electrónica",
+    gearCamera: "Cámara",
+    gearStationery: "Papelería",
+    gearLaptop1: "Portátil 1",
+    gearLaptop2: "Portátil 2",
+    gearEarbud1: "Auricular 1",
+    gearEarbud2: "Auricular 2",
+    gearKeyboard1: "Teclado 1",
+    gearKeyboard2: "Teclado 2",
+    gearReader1: "Lector 1",
+    gearReader2: "Lector 2",
+    gearPhone: "Teléfono",
+    gearCameraA: "Cámara A",
+    gearLens1: "Lente 1",
+    gearLens2: "Lente 2",
+    gearLens3: "Lente 3",
+    gearPencil1: "Lápiz 1",
+    gearPencil2: "Lápiz 2",
+    gearPen: "Bolígrafo",
+    faqKicker: "faq / preguntas",
+    contactKicker: "contact / contacto",
+    contactTitle: "Contacto",
+    contactImageAlt: "Gif de contacto",
     aboutText: "Eduardo Howard Ezequiel Pavón es estudiante de Ingeniería Mecánica y Analista Programador Universitario en la Universidad Nacional de La Plata (UNLP). Su principal interés se centra en el desarrollo de software, la arquitectura de sistemas y las tecnologías de código abierto. Actualmente participa como investigador en el LIFIA (Laboratorio de Investigación y Formación en Informática Avanzada), donde colabora en proyectos vinculados a la informática y la investigación aplicada.",
-    blogTitle: "BLOG",
     blogPost1: "Primer video a principios de invierno.",
     blogPost2: "Sup, nuevo blog! Acá voy a ir publicando actualizaciones.",
     blogPostTitle1: "Primer semestre",
@@ -151,8 +188,46 @@ const translations = {
     faqThanks: "¡gracias!",
   },
   en: {
-    title: "Eduardo Howard Ezequiel Pavón",
+    title: "Eduardo Howard Ezequiel Pavon",
     subtitle: "Time in Argentina:",
+    pageTitleHome: "Howieze - personal site",
+    pageTitleAbout: "About - Howieze",
+    pageTitleGear: "Gear - Howieze",
+    pageTitleFaq: "Questions - Howieze",
+    pageTitleContact: "Contact - Howieze",
+    homeKicker: "home",
+    homeRights: "The rights to this image belong to ",
+    peterName: "Peter Aldington",
+    homeImageAlt: "Featured image of the site",
+    localTime: "Local time · Buenos Aires",
+    aboutKicker: "about",
+    aboutTitle: "About me",
+    aboutImageAlt: "Eduardo Howard",
+    gearKicker: "gear",
+    gearPageTitle: "Gear",
+    gearElectronics: "Electronics",
+    gearCamera: "Camera",
+    gearStationery: "Stationery",
+    gearLaptop1: "Laptop 1",
+    gearLaptop2: "Laptop 2",
+    gearEarbud1: "Earbud 1",
+    gearEarbud2: "Earbud 2",
+    gearKeyboard1: "Keyboard 1",
+    gearKeyboard2: "Keyboard 2",
+    gearReader1: "Reader 1",
+    gearReader2: "Reader 2",
+    gearPhone: "Phone",
+    gearCameraA: "Camera A",
+    gearLens1: "Lens 1",
+    gearLens2: "Lens 2",
+    gearLens3: "Lens 3",
+    gearPencil1: "Pencil 1",
+    gearPencil2: "Pencil 2",
+    gearPen: "Pen",
+    faqKicker: "faq / questions",
+    contactKicker: "contact",
+    contactTitle: "Contact",
+    contactImageAlt: "Contact gif",
     aboutText: "Eduardo Howard Ezequiel Pavón is a Mechanical Engineering student and a University Programmer Analyst at the National University of La Plata (UNLP). His main interests lie in software development, systems architecture, and open-source technologies. He currently participates as a researcher at LIFIA (Laboratory for Research and Training in Advanced Computing), where he collaborates on projects related to computer science and applied research.",
     blogTitle: "BLOG",
     blogPost1: "First video at the beginning of winter.",
@@ -228,7 +303,11 @@ const translations = {
 };
 
 function detectPreferredLanguage() {
-  return "en";
+  try {
+    return localStorage.getItem("howieze-language") || "es";
+  } catch {
+    return "es";
+  }
 }
 
 let currentLang = detectPreferredLanguage();
@@ -237,6 +316,12 @@ let currentLang = detectPreferredLanguage();
 function setLanguage(lang) {
   currentLang = lang;
   const data = translations[lang];
+
+  try {
+    localStorage.setItem("howieze-language", lang);
+  } catch {
+    // El sitio sigue funcionando aunque el navegador bloquee el almacenamiento local.
+  }
 
   document.documentElement.lang = lang;
 
@@ -254,9 +339,20 @@ function setLanguage(lang) {
     }
   });
 
+  document.querySelectorAll("[data-i18n-title]").forEach((element) => {
+    const key = element.getAttribute("data-i18n-title");
+    if (data[key]) element.textContent = data[key];
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+    const key = element.getAttribute("data-i18n-alt");
+    if (data[key]) element.alt = data[key];
+  });
+
   const toggle = document.getElementById("lang-toggle");
   if (toggle) {
-    toggle.textContent = lang === "es" ? "ES / EN" : "EN / ES";
+    const toggleLabel = toggle.querySelector("span") || toggle;
+    toggleLabel.textContent = lang === "es" ? "ES / EN" : "EN / ES";
   }
 }
 
@@ -264,6 +360,26 @@ function setLanguage(lang) {
 function toggleLanguage() {
   const next = currentLang === "es" ? "en" : "es";
   setLanguage(next);
+}
+
+// Mantiene marcada en el menu la seccion visible de la landing.
+function configurarNavegacionLanding() {
+  const sections = [...document.querySelectorAll(".landing-section[id]")];
+  const links = [...document.querySelectorAll('.side-nav a[href^="#"]')];
+  if (!sections.length || !links.length || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+    if (!visible) return;
+    links.forEach((link) => {
+      link.classList.toggle("selected", link.getAttribute("href") === `#${visible.target.id}`);
+    });
+  }, { rootMargin: "-20% 0px -65%", threshold: [0.1, 0.4, 0.75] });
+
+  sections.forEach((section) => observer.observe(section));
 }
 
 // Evita que las imágenes se puedan guardar o arrastrar con facilidad.
@@ -318,4 +434,8 @@ window.addEventListener("DOMContentLoaded", () => {
   protegerImagenes();
   setDailyHeroImage();
   setLanguage(currentLang);
+  configurarNavegacionLanding();
 });
+
+
+

@@ -1,100 +1,67 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="../style/index.css" />
-   <link rel="icon" href="../img/Spartan.ico" type="image/x-icon" />
-    <title>Gear - Howieze</title>
-    <style>
-      .gear-content {
-        max-width: 900px;
-        margin: 40px auto;
-        padding: 20px;
-      }
-
-      .gear-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
-        margin-top: 20px;
-      }
-
-      .gear-section {
-        border: 1px solid #ddd;
-        border-spacing: 8px;
-        padding: 16px;
-        background: #fafafa;
-      }
-
-      .gear-list {
-        padding-left: 20px;
-        margin: 12px 0 0;
-      }
-
-      .gear-list li {
-        margin-bottom: 8px;
-      }
-
-      @media (max-width: 600px) {
-        .gear-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
-  </head>
-  <body class="body">
-    <button id="lang-toggle" class="language-toggle" type="button" aria-label="Toggle language">ES / EN</button>
-    <main class="page-content">
-      <div class="gear-content">
-        <b data-i18n="gearTitle">GEAR</b>
-
-        <div class="gear-grid">
-          <section class="gear-section">
-            <h3 data-i18n="gearDeskSetupTitle">Configuración de escritorio</h3>
-            <ul class="gear-list">
-              <li data-i18n="gearDeskSetupItem1">Laptop Lenovo x1 Carbon</li>
-              <li data-i18n="gearDeskSetupItem2">Monitor stand</li>
-              <li data-i18n="gearDeskSetupItem3">Mechanical keyboard</li>
-            </ul>
-          </section>
-
-          <section class="gear-section">
-            <h3 data-i18n="gearContentCreationTitle">Creación de contenido</h3>
-            <ul class="gear-list">
-              <li data-i18n="gearContentCreationItem1">Auriculares inalámbricos</li>
-              <li data-i18n="gearContentCreationItem2">Micrófono</li>
-              <li data-i18n="gearContentCreationItem3">Cámara web</li>
-            </ul>
-          </section>
-
-          <section class="gear-section">
-            <h3 data-i18n="gearComputersTitle">Computadoras</h3>
-            <ul class="gear-list">
-              <li data-i18n="gearComputersItem1">Laptop Lenovo x1 Carbon</li>
-              <li data-i18n="gearComputersItem2">External SSD</li>
-            </ul>
-          </section>
-
-          <section class="gear-section">
-            <h3 data-i18n="gearEdcTitle">EDC</h3>
-            <ul class="gear-list">
-              <li data-i18n="gearEdcItem1">Samsung Galaxy A14</li>
-              <li data-i18n="gearEdcItem2">Key organizer</li>
-            </ul>
-          </section>
-        </div>
-
-        <p class="last-updated" data-i18n="gearLastUpdated">Última actualización: 2026-08-02</p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style/index.css">
+  <link rel="icon" href="../img/Spartan.ico" type="image/x-icon">
+  <title data-i18n-title="pageTitleGear">Equipo - Howieze</title>
+</head>
+<body class="body internal-page">
+  <div class="site-wrap">
+    <header class="retro-header">
+      <div class="header-info">
+        <button id="lang-toggle" class="language-toggle" type="button" aria-label="Cambiar idioma"><span>ES / EN</span></button>
       </div>
-    </main>
-    <div class="copyright">
-      <a href="https://www.youtube.com/@howieze">© Howieze 2026</a>
-    </div>
-    <div class="home_link">
-      <a href="home.html" data-i18n="homeLink">Home</a>
-    </div>
+    </header>
 
-    <script src="../script.js"></script>
-  </body>
+    <div class="retro-layout">
+      <aside class="side-nav">
+        <h2>Eduardo Pavon</h2>
+        <nav aria-label="Navegacion principal">
+          <a href="home.html" data-i18n="homeLink">Inicio</a>
+          <a href="about.html" data-i18n="aboutLink">Sobre mi</a>
+          <a class="selected" href="gear.html" data-i18n="gearLink">Equipo</a>
+          <a href="faq.html" data-i18n="faqLink">Preguntas</a>
+          <a href="contact.html" data-i18n="contactLink">Contacto</a>
+        </nav>
+      </aside>
+
+      <main class="main-column internal-content">
+        <p class="page-kicker" data-i18n="gearKicker">gear / equipo</p>
+        <section class="gear-content" aria-labelledby="gear-title">
+          <h1 id="gear-title" data-i18n="gearPageTitle">Equipo</h1>
+          <section class="gear-table" aria-label="Inventario personal">
+            <section class="gear-group">
+              <h2 data-i18n="gearElectronics">Electrónica</h2>
+              <div class="gear-row"><time>20261208</time><span>M5 Macbook Pro; 48GB/2TB</span><span data-i18n="gearLaptop1">Portátil 1</span></div>
+              <div class="gear-row"><time>20261208</time><span>x210AI; 64GB/1TB</span><span data-i18n="gearLaptop2">Portátil 2</span></div>
+              <div class="gear-row"><time>20261208</time><span>Apple Earpods</span><span data-i18n="gearEarbud1">Auricular 1</span></div>
+              <div class="gear-row"><time>20261208</time><span>Beyerdynamic DT30 IE</span><span data-i18n="gearEarbud2">Auricular 2</span></div>
+              <div class="gear-row"><time>20261208</time><span>Geon W1AT; Type R/Handarbeit</span><span data-i18n="gearKeyboard1">Teclado 1</span></div>
+              <div class="gear-row"><time>20261208</time><span>HHKB Hybrid Type S</span><span data-i18n="gearKeyboard2">Teclado 2</span></div>
+              <div class="gear-row"><time>20261208</time><span>XTEINK Prototype</span><span data-i18n="gearReader1">Lector 1</span></div>
+              <div class="gear-row"><time>20261208</time><span>Hisense Touch</span><span data-i18n="gearReader2">Lector 2</span></div>
+              <div class="gear-row"><time>20261208</time><span>iPhone SE 3</span><span data-i18n="gearPhone">Teléfono</span></div>
+            </section>
+            <section class="gear-group">
+              <h2 data-i18n="gearCamera">Cámara</h2>
+              <div class="gear-row"><time>20260114</time><span>Fujifilm XH2S</span><span data-i18n="gearCameraA">Cámara A</span></div>
+              <div class="gear-row"><time>20260114</time><span>XF 16-55 MK1</span><span data-i18n="gearLens1">Lente 1</span></div>
+              <div class="gear-row"><time>20260114</time><span>XF 10-24</span><span data-i18n="gearLens2">Lente 2</span></div>
+              <div class="gear-row"><time>20261208</time><span>Sirui Anamorphic 20mm</span><span data-i18n="gearLens3">Lente 3</span></div>
+            </section>
+            <section class="gear-group">
+              <h2 data-i18n="gearStationery">Papelería</h2>
+              <div class="gear-row"><time>20260114</time><span>Rotring 600 Loft 0.5mm</span><span data-i18n="gearPencil1">Lápiz 1</span></div>
+              <div class="gear-row"><time>20261208</time><span>Rotring 600 Green 0.5mm</span><span data-i18n="gearPencil2">Lápiz 2</span></div>
+              <div class="gear-row"><time>20261208</time><span>Kakimori TSUKI no IRO Frost Rollerball</span><span data-i18n="gearPen">Bolígrafo</span></div>
+            </section>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
 </html>
