@@ -382,6 +382,38 @@ function configurarNavegacionLanding() {
   sections.forEach((section) => observer.observe(section));
 }
 
+// Reproductor mínimo: reproducir/detener y activar/silenciar volumen.
+function configurarReproductor() {
+  const player = document.querySelector(".music-player");
+  const audio = document.getElementById("site-audio");
+  const playButton = player?.querySelector(".music-play");
+  const volumeButton = player?.querySelector(".music-volume");
+  if (!player || !audio || !playButton || !volumeButton) return;
+
+  playButton.addEventListener("click", () => {
+    if (audio.paused) {
+      const playback = audio.play();
+      playButton.textContent = "■";
+      playButton.setAttribute("aria-label", "Detener música");
+      playback?.catch(() => {
+        playButton.textContent = "▶";
+        playButton.setAttribute("aria-label", "Reproducir música");
+      });
+    } else {
+      audio.pause();
+      audio.currentTime = 0;
+      playButton.textContent = "▶";
+      playButton.setAttribute("aria-label", "Reproducir música");
+    }
+  });
+
+  volumeButton.addEventListener("click", () => {
+    audio.muted = !audio.muted;
+    volumeButton.textContent = audio.muted ? "🔇" : "🔊";
+    volumeButton.setAttribute("aria-label", audio.muted ? "Activar volumen" : "Silenciar volumen");
+  });
+}
+
 // Evita que las imágenes se puedan guardar o arrastrar con facilidad.
 function protegerImagenes() {
   document.querySelectorAll("img").forEach((img) => {
@@ -435,6 +467,7 @@ window.addEventListener("DOMContentLoaded", () => {
   setDailyHeroImage();
   setLanguage(currentLang);
   configurarNavegacionLanding();
+  configurarReproductor();
 });
 
 

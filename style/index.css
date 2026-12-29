@@ -875,6 +875,40 @@ html { scroll-behavior: smooth; }
   z-index: 1;
 }
 
+.music-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 1px 3px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.music-player audio {
+  display: none;
+}
+
+.music-player button {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+.music-player button:hover {
+  opacity: .58;
+  transform: scale(1.08);
+}
+
 /* Argentina: celeste, blanco y un pequeño centro dorado. */
 .language-toggle::before {
   left: -7px;

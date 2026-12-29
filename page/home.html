@@ -13,6 +13,13 @@
     <header class="retro-header">
       <div class="header-info">
         <button id="lang-toggle" class="language-toggle" type="button" aria-label="Cambiar idioma"><span>ES / EN</span></button>
+        <div class="music-player" aria-label="Reproductor de música">
+          <button class="music-play" type="button" aria-label="Reproducir música">▶</button>
+          <button class="music-volume" type="button" aria-label="Activar o silenciar volumen">🔊</button>
+          <audio id="site-audio" preload="metadata" loop>
+            <source src="../Mp3/Magic.mp3" type="audio/mpeg">
+          </audio>
+        </div>
       </div>
     </header>
 

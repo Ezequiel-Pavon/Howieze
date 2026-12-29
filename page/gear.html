@@ -12,6 +12,13 @@
     <header class="retro-header">
       <div class="header-info">
         <button id="lang-toggle" class="language-toggle" type="button" aria-label="Cambiar idioma"><span>ES / EN</span></button>
+        <div class="music-player" aria-label="Reproductor de música">
+          <button class="music-play" type="button" aria-label="Reproducir música">▶</button>
+          <button class="music-volume" type="button" aria-label="Activar o silenciar volumen">🔊</button>
+          <audio id="site-audio" preload="metadata" loop>
+            <source src="../Mp3/Magic.mp3" type="audio/mpeg">
+          </audio>
+        </div>
       </div>
     </header>
 
@@ -34,8 +41,8 @@
           <section class="gear-table" aria-label="Inventario personal">
             <section class="gear-group">
               <h2 data-i18n="gearElectronics">Electrónica</h2>
-              <div class="gear-row"><time>20261208</time><span>M5 Macbook Pro; 48GB/2TB</span><span data-i18n="gearLaptop1">Portátil 1</span></div>
-              <div class="gear-row"><time>20261208</time><span>x210AI; 64GB/1TB</span><span data-i18n="gearLaptop2">Portátil 2</span></div>
+              <div class="gear-row"><time>20261208</time><span>PC - 32GB/3TB</span><span data-i18n="gearLaptop1">Portátil 1</span></div>
+              <div class="gear-row"><time>20261208</time><span>Linux Server 16GB/4TB</span><span data-i18n="gearLaptop2">Portátil 2</span></div>
               <div class="gear-row"><time>20261208</time><span>Apple Earpods</span><span data-i18n="gearEarbud1">Auricular 1</span></div>
               <div class="gear-row"><time>20261208</time><span>Beyerdynamic DT30 IE</span><span data-i18n="gearEarbud2">Auricular 2</span></div>
               <div class="gear-row"><time>20261208</time><span>Geon W1AT; Type R/Handarbeit</span><span data-i18n="gearKeyboard1">Teclado 1</span></div>
