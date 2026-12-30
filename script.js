@@ -27,6 +27,19 @@ const heroImageSources = [
   //"../img/ChangeTheWorld/Messi.jpg",
 ];
 
+// Lista de canciones: agrega nuevos objetos aquí para incluirlos en la rotación semanal.
+const musicPlaylist = [
+  { title: "Magic", src: "../Mp3/Magic.mp3" },
+  { title: "If I Can Dream", src: "../Mp3/If I Can Dream.mp3" },
+];
+
+function getWeeklyMusicIndex(date = new Date()) {
+  const firstDay = new Date(date.getFullYear(), 0, 1);
+  const daysSinceYearStart = Math.floor((date - firstDay) / 86400000);
+  const weekNumber = Math.floor((daysSinceYearStart + firstDay.getDay()) / 7);
+  return weekNumber % musicPlaylist.length;
+}
+
 // Precarga las imágenes para que el cambio sea más fluido.
 function preloadHeroImages(sources) {
   return sources.map((src) => {
@@ -116,7 +129,19 @@ const translations = {
     contactKicker: "contact / contacto",
     contactTitle: "Contacto",
     contactImageAlt: "Gif de contacto",
-    aboutText: "Eduardo Howard Ezequiel Pavón es estudiante de Ingeniería Mecánica y Analista Programador Universitario en la Universidad Nacional de La Plata (UNLP). Su principal interés se centra en el desarrollo de software, la arquitectura de sistemas y las tecnologías de código abierto. Actualmente participa como investigador en el LIFIA (Laboratorio de Investigación y Formación en Informática Avanzada), donde colabora en proyectos vinculados a la informática y la investigación aplicada.",
+    aboutIntro: "Eduardo Howard Ezequiel Pavon es un ingeniero de software que, a la par de su profesión, dirige sus propias empresas. Actualmente estudia Ingeniería Mecánica y Analista Programador en la Universidad Nacional de La Plata (UNLP).",
+    aboutBody: "Fuera del trabajo, le gusta salir a correr, leer y hacer videos para su canal bajo su nombre ",
+    aboutChannel: "Howieze",
+    aboutContact: "Contáctalo en",
+    aboutSocialLabel: "Puedes encontrarme en:",
+    aboutYoutube: "YouTube",
+    aboutPinterest: "Pinterest",
+    aboutLinkedin: "LinkedIn",
+    contactEmailLabel: "Contacto",
+    contactSocialLabel: "Puedes encontrarme en:",
+    contactYoutube: "YouTube",
+    contactPinterest: "Pinterest",
+    contactLinkedin: "LinkedIn",
     blogPost1: "Primer video a principios de invierno.",
     blogPost2: "Sup, nuevo blog! Acá voy a ir publicando actualizaciones.",
     blogPostTitle1: "Primer semestre",
@@ -228,7 +253,19 @@ const translations = {
     contactKicker: "contact",
     contactTitle: "Contact",
     contactImageAlt: "Contact gif",
-    aboutText: "Eduardo Howard Ezequiel Pavón is a Mechanical Engineering student and a University Programmer Analyst at the National University of La Plata (UNLP). His main interests lie in software development, systems architecture, and open-source technologies. He currently participates as a researcher at LIFIA (Laboratory for Research and Training in Advanced Computing), where he collaborates on projects related to computer science and applied research.",
+    aboutIntro: "Eduardo Howard Ezequiel Pavon is a software engineer who, alongside his profession, runs his own companies. He is currently studying Mechanical Engineering and University Programming at the National University of La Plata (UNLP).",
+    aboutBody: "Outside of work, he enjoys running, reading, and making videos for his channel under the name ",
+    aboutChannel: "Howieze",
+    aboutContact: "Contact him at",
+    aboutSocialLabel: "You can find me on",
+    aboutYoutube: "YouTube",
+    aboutPinterest: "Pinterest",
+    aboutLinkedin: "LinkedIn",
+    contactEmailLabel: "Contact",
+    contactSocialLabel: "You can find me on:",
+    contactYoutube: "YouTube",
+    contactPinterest: "Pinterest",
+    contactLinkedin: "LinkedIn",
     blogTitle: "BLOG",
     blogPost1: "First video at the beginning of winter.",
     blogPost2: "Sup, new blog! I will post updates here.",
@@ -349,11 +386,11 @@ function setLanguage(lang) {
     if (data[key]) element.alt = data[key];
   });
 
-  const toggle = document.getElementById("lang-toggle");
-  if (toggle) {
-    const toggleLabel = toggle.querySelector("span") || toggle;
-    toggleLabel.textContent = lang === "es" ? "ES / EN" : "EN / ES";
-  }
+  document.querySelectorAll("[data-lang]").forEach((button) => {
+    const isActive = button.getAttribute("data-lang") === lang;
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
 }
 
 // Alterna entre español e inglés al hacer click en el botón.
@@ -386,9 +423,18 @@ function configurarNavegacionLanding() {
 function configurarReproductor() {
   const player = document.querySelector(".music-player");
   const audio = document.getElementById("site-audio");
+  const source = audio?.querySelector("source");
   const playButton = player?.querySelector(".music-play");
   const volumeButton = player?.querySelector(".music-volume");
-  if (!player || !audio || !playButton || !volumeButton) return;
+  const volumeControl = player?.querySelector(".music-volume-control");
+  if (!player || !audio || !source || !playButton || !volumeButton || !volumeControl || !musicPlaylist.length) return;
+
+  const weeklyTrack = musicPlaylist[getWeeklyMusicIndex()];
+  source.src = weeklyTrack.src;
+  source.type = "audio/mpeg";
+  audio.load();
+  audio.volume = Number(volumeControl.value) || 0.35;
+  player.setAttribute("aria-label", `Reproductor de música: ${weeklyTrack.title}`);
 
   playButton.addEventListener("click", () => {
     if (audio.paused) {
@@ -408,9 +454,19 @@ function configurarReproductor() {
   });
 
   volumeButton.addEventListener("click", () => {
-    audio.muted = !audio.muted;
+    const isOpen = player.classList.toggle("volume-open");
+    volumeControl.setAttribute("aria-hidden", String(!isOpen));
+    volumeControl.tabIndex = isOpen ? 0 : -1;
+    volumeButton.setAttribute("aria-expanded", String(isOpen));
+    if (audio.muted) audio.muted = false;
     volumeButton.textContent = audio.muted ? "🔇" : "🔊";
-    volumeButton.setAttribute("aria-label", audio.muted ? "Activar volumen" : "Silenciar volumen");
+    volumeButton.setAttribute("aria-label", isOpen ? "Cerrar control de volumen" : "Abrir control de volumen");
+  });
+
+  volumeControl.addEventListener("input", () => {
+    audio.volume = Number(volumeControl.value);
+    audio.muted = audio.volume === 0;
+    volumeButton.textContent = audio.muted ? "🔇" : "🔊";
   });
 }
 
@@ -459,10 +515,9 @@ function protegerImagenes() {
 
 // Se ejecuta cuando la página ya está lista para modificar el DOM.
 window.addEventListener("DOMContentLoaded", () => {
-  const button = document.getElementById("lang-toggle");
-  if (button) {
-    button.addEventListener("click", toggleLanguage);
-  }
+  document.querySelectorAll("[data-lang]").forEach((button) => {
+    button.addEventListener("click", () => setLanguage(button.getAttribute("data-lang")));
+  });
   protegerImagenes();
   setDailyHeroImage();
   setLanguage(currentLang);

@@ -11,10 +11,14 @@
   <div class="site-wrap">
     <header class="retro-header">
       <div class="header-info">
-        <button id="lang-toggle" class="language-toggle" type="button" aria-label="Cambiar idioma"><span>ES / EN</span></button>
+        <div class="language-switcher" aria-label="Selector de idioma">
+          <button class="language-button flag-argentina" type="button" data-lang="es" aria-label="Español" title="Español" aria-pressed="true"></button>
+          <button class="language-button flag-usa" type="button" data-lang="en" aria-label="English" title="English" aria-pressed="false"></button>
+        </div>
         <div class="music-player" aria-label="Reproductor de música">
           <button class="music-play" type="button" aria-label="Reproducir música">▶</button>
           <button class="music-volume" type="button" aria-label="Activar o silenciar volumen">🔊</button>
+          <input class="music-volume-control" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volumen" aria-hidden="true" tabindex="-1">
           <audio id="site-audio" preload="metadata" loop>
             <source src="../Mp3/Magic.mp3" type="audio/mpeg">
           </audio>
@@ -44,20 +48,12 @@
               <div class="gear-row"><time>20261208</time><span>PC - 32GB/3TB</span><span data-i18n="gearLaptop1">Portátil 1</span></div>
               <div class="gear-row"><time>20261208</time><span>Linux Server 16GB/4TB</span><span data-i18n="gearLaptop2">Portátil 2</span></div>
               <div class="gear-row"><time>20261208</time><span>Apple Earpods</span><span data-i18n="gearEarbud1">Auricular 1</span></div>
-              <div class="gear-row"><time>20261208</time><span>Beyerdynamic DT30 IE</span><span data-i18n="gearEarbud2">Auricular 2</span></div>
-              <div class="gear-row"><time>20261208</time><span>Geon W1AT; Type R/Handarbeit</span><span data-i18n="gearKeyboard1">Teclado 1</span></div>
-              <div class="gear-row"><time>20261208</time><span>HHKB Hybrid Type S</span><span data-i18n="gearKeyboard2">Teclado 2</span></div>
-              <div class="gear-row"><time>20261208</time><span>XTEINK Prototype</span><span data-i18n="gearReader1">Lector 1</span></div>
-              <div class="gear-row"><time>20261208</time><span>Hisense Touch</span><span data-i18n="gearReader2">Lector 2</span></div>
-              <div class="gear-row"><time>20261208</time><span>iPhone SE 3</span><span data-i18n="gearPhone">Teléfono</span></div>
-            </section>
-            <section class="gear-group">
+           </section>
+             <section class="gear-group">
               <h2 data-i18n="gearCamera">Cámara</h2>
               <div class="gear-row"><time>20260114</time><span>Fujifilm XH2S</span><span data-i18n="gearCameraA">Cámara A</span></div>
               <div class="gear-row"><time>20260114</time><span>XF 16-55 MK1</span><span data-i18n="gearLens1">Lente 1</span></div>
-              <div class="gear-row"><time>20260114</time><span>XF 10-24</span><span data-i18n="gearLens2">Lente 2</span></div>
-              <div class="gear-row"><time>20261208</time><span>Sirui Anamorphic 20mm</span><span data-i18n="gearLens3">Lente 3</span></div>
-            </section>
+             </section>
             <section class="gear-group">
               <h2 data-i18n="gearStationery">Papelería</h2>
               <div class="gear-row"><time>20260114</time><span>Rotring 600 Loft 0.5mm</span><span data-i18n="gearPencil1">Lápiz 1</span></div>

@@ -11,38 +11,39 @@
   <div class="site-wrap">
     <header class="retro-header">
       <div class="header-info">
-        <button id="lang-toggle" class="language-toggle" type="button" aria-label="Cambiar idioma"><span>ES / EN</span></button>
+        <div class="language-switcher" aria-label="Selector de idioma">
+          <button class="language-button flag-argentina" type="button" data-lang="es" aria-label="Español" title="Español" aria-pressed="true"></button>
+          <button class="language-button flag-usa" type="button" data-lang="en" aria-label="English" title="English" aria-pressed="false"></button>
+        </div>
         <div class="music-player" aria-label="Reproductor de música">
           <button class="music-play" type="button" aria-label="Reproducir música">▶</button>
           <button class="music-volume" type="button" aria-label="Activar o silenciar volumen">🔊</button>
+          <input class="music-volume-control" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volumen" aria-hidden="true" tabindex="-1">
           <audio id="site-audio" preload="metadata" loop>
             <source src="../Mp3/Magic.mp3" type="audio/mpeg">
           </audio>
         </div>
       </div>
     </header>
-
     <div class="retro-layout">
       <aside class="side-nav">
         <h2>Eduardo Pavon</h2>
-        <nav aria-label="Navegacion principal">
+        <nav aria-label="Navegación principal">
           <a href="home.html" data-i18n="homeLink">Inicio</a>
-          <a class="selected" href="about.html" data-i18n="aboutLink">Sobre mi</a>
+          <a class="selected" href="about.html" data-i18n="aboutLink">Sobre mí</a>
           <a href="gear.html" data-i18n="gearLink">Equipo</a>
           <a href="faq.html" data-i18n="faqLink">Preguntas</a>
           <a href="contact.html" data-i18n="contactLink">Contacto</a>
         </nav>
       </aside>
-
       <main class="main-column internal-content">
         <p class="page-kicker" data-i18n="aboutKicker">about / sobre mí</p>
         <section class="about-inner" aria-labelledby="about-title">
           <img src="../img/me.jpeg" alt="Eduardo Howard" class="imagen" data-i18n-alt="aboutImageAlt">
-          <div>
+          <div class="about-copy">
             <h1 id="about-title" data-i18n="aboutTitle">Sobre mí</h1>
-            <p class="texto" data-i18n="aboutText">
-              Eduardo Howard Ezequiel Pavón es estudiante de Ingeniería Mecánica y Analista Programador Universitario en la Universidad Nacional de La Plata (UNLP). Su principal interés se centra en el desarrollo de software, la arquitectura de sistemas y las tecnologías de código abierto. Actualmente participa como investigador en el LIFIA (Laboratorio de Investigación y Formación en Informática Avanzada), donde colabora en proyectos vinculados a la informática y la investigación aplicada.
-            </p>
+            <p class="texto" data-i18n="aboutIntro">Eduardo Howard Ezequiel Pavon es un ingeniero de software que, a la par de su profesión, dirige sus propias empresas. Actualmente estudia Ingeniería Mecánica y Analista Programador en la Universidad Nacional de La Plata (UNLP).</p>
+            <p class="texto"><span data-i18n="aboutBody">Fuera del trabajo, le gusta salir a correr, leer y hacer videos para su canal bajo su nombre </span><a href="https://www.youtube.com/@Howieze" target="_blank" rel="noopener noreferrer" data-i18n="aboutChannel">Howieze</a>.</p>
           </div>
         </section>
       </main>
