@@ -96,6 +96,7 @@ const translations = {
     pageTitleGear: "Equipo - Howieze",
     pageTitleFaq: "Preguntas - Howieze",
     pageTitleContact: "Contacto - Howieze",
+    pageTitleThoughts: "Pensamientos - Howieze",
     homeKicker: "home / inicio",
     homeRights: "Los derechos de esta imagen pertenecen a ",
     peterName: "Peter Aldington",
@@ -128,6 +129,37 @@ const translations = {
     faqKicker: "faq / preguntas",
     contactKicker: "contact / contacto",
     contactTitle: "Contacto",
+    thoughtsKicker: "thoughts / pensamientos",
+    thoughtsTitle: "Pensamientos",
+    thoughtsDaily: "Daily",
+    thoughtsWriting: "Writing",
+    thoughtsBooks: "Books",
+    thoughtDaily1: "Cubo",
+    thoughtDaily2: "Explosión",
+    thoughtDaily3: "Buda",
+    thoughtDaily4: "Bipedalidad",
+    thoughtDaily5: "Oyasumi",
+    thoughtWriting1: "Bipedalidad",
+    thoughtWriting2: "Oyasumi",
+    thoughtBook1: "Meditaciones",
+    thoughtBook2: "Sentido",
+    thoughtBook3: "Sapiens — Yuval Noah Harari",
+    rubikParagraph1: "Hace poco conseguí un cubo de Rubik y estuve jugando con él durante los últimos días.",
+    rubikParagraph2: "La última vez que resolví uno por completo probablemente fue en séptimo grado. Recuerdo que durante un par de semanas competía con mis padres para ver quién podía hacerlo más rápido. Mi mejor tiempo estuvo cerca de los cuarenta segundos.",
+    rubikParagraph3: "Ahora mis mejores resultados rondan el minuto. Todavía hay mucho por mejorar, pero creo que los pasatiempos que desafían las manos también son beneficiosos para la mente. Mantener las manos ocupadas deja espacio para que las ideas se ordenen y aparezcan con más libertad.",
+    rubikParagraph4: "Me gusta pensar en estas pequeñas prácticas como una forma de despejarme. No hace falta que todo tenga un objetivo productivo: a veces basta con encontrar una actividad que permita concentrarse en algo sencillo y dejar que el resto del día se acomode solo.",
+    cambrianParagraph1: "A veces pienso en la explosión cámbrica como una imagen de lo que ocurre cuando un sistema encuentra nuevas posibilidades.",
+    cambrianParagraph2: "En un período relativamente breve aparecieron formas de vida muy distintas. Me interesa esa combinación de tiempo, azar y condiciones que permite que una idea sencilla termine abriendo caminos inesperados.",
+    cambrianParagraph3: "También pasa con los proyectos personales: primero todo parece pequeño y confuso, hasta que aparecen suficientes conexiones para que el conjunto empiece a moverse por sí mismo.",
+    buddhaParagraph1: "Últimamente volví a pensar en la importancia de observar antes de reaccionar.",
+    buddhaParagraph2: "No siempre podemos elegir lo que sucede, pero sí podemos dedicar unos segundos a entender qué está pasando dentro nuestro.",
+    buddhaParagraph3: "Esa pausa breve no resuelve todo, aunque muchas veces alcanza para tomar una decisión un poco más clara.",
+    bipedalityParagraph1: "Caminar sobre dos piernas parece una habilidad simple hasta que uno se detiene a pensar en todo lo que coordina.",
+    bipedalityParagraph2: "Cada paso es una pequeña corrección de equilibrio. Tal vez muchas tareas difíciles funcionen de la misma forma: avanzar no significa hacerlo perfecto, sino ajustar el movimiento mientras seguimos.",
+    bipedalityParagraph3: "Me gusta esa idea porque convierte el progreso en algo menos dramático y más cotidiano.",
+    oyasumiParagraph1: "Hay días en los que descansar también se siente como una tarea pendiente.",
+    oyasumiParagraph2: "Estoy intentando cerrar el día sin convertir cada minuto en otra oportunidad para producir algo. A veces un “oyasumi” a tiempo es exactamente lo que hace falta.",
+    oyasumiParagraph3: "Mañana siempre puede empezar con un poco más de claridad si dejamos que la noche sea solamente noche.",
     contactImageAlt: "Gif de contacto",
     aboutIntro: "Eduardo Howard Ezequiel Pavon es un ingeniero de software que, a la par de su profesión, dirige sus propias empresas. Actualmente estudia Ingeniería Mecánica y Analista Programador en la Universidad Nacional de La Plata (UNLP).",
     aboutBody: "Fuera del trabajo, le gusta salir a correr, leer y hacer videos para su canal bajo su nombre ",
@@ -191,6 +223,7 @@ const translations = {
     gearLink: "Equipo",
     faqLink: "Preguntas",
     contactLink: "Contacto",
+    thoughtsLink: "Pensamientos",
     madeBy: "Hecho por",
     gearDeskSetupTitle: "Configuración de escritorio",
     gearContentCreationTitle: "Creación de contenido",
@@ -220,6 +253,7 @@ const translations = {
     pageTitleGear: "Gear - Howieze",
     pageTitleFaq: "Questions - Howieze",
     pageTitleContact: "Contact - Howieze",
+    pageTitleThoughts: "Thoughts - Howieze",
     homeKicker: "home",
     homeRights: "The rights to this image belong to ",
     peterName: "Peter Aldington",
@@ -252,6 +286,37 @@ const translations = {
     faqKicker: "faq / questions",
     contactKicker: "contact",
     contactTitle: "Contact",
+    thoughtsKicker: "thoughts",
+    thoughtsTitle: "Thoughts",
+    thoughtsDaily: "Daily",
+    thoughtsWriting: "Writing",
+    thoughtsBooks: "Books",
+    thoughtDaily1: "Cube",
+    thoughtDaily2: "Explosion",
+    thoughtDaily3: "Buddha",
+    thoughtDaily4: "Bipedality",
+    thoughtDaily5: "Oyasumi",
+    thoughtWriting1: "Bipedality",
+    thoughtWriting2: "Oyasumi",
+    thoughtBook1: "Meditations",
+    thoughtBook2: "Meaning",
+    thoughtBook3: "Sapiens — Yuval Noah Harari",
+    rubikParagraph1: "I recently got a Rubik's cube and have been playing around with it over the last few days.",
+    rubikParagraph2: "The last time I fully solved one was probably in seventh grade. I remember spending a couple of weeks competing with my parents to see who could solve it faster. My best time was around forty seconds.",
+    rubikParagraph3: "My best results now are close to a minute. There is still plenty to improve, but I think hobbies that challenge the hands can also be beneficial for the mind. Keeping my hands occupied gives my thoughts room to settle and move more freely.",
+    rubikParagraph4: "I like to think of these small practices as a way to clear my head. Not everything needs to have a productive goal: sometimes it is enough to find an activity that lets you focus on something simple and allows the rest of the day to fall into place.",
+    cambrianParagraph1: "Sometimes I think of the Cambrian explosion as an image of what happens when a system discovers new possibilities.",
+    cambrianParagraph2: "In a relatively brief period, many different forms of life appeared. I am interested in the combination of time, chance, and conditions that lets a simple idea open unexpected paths.",
+    cambrianParagraph3: "Personal projects work that way too: everything first seems small and confusing, until enough connections appear for the whole thing to start moving on its own.",
+    buddhaParagraph1: "Lately I have been thinking again about the importance of observing before reacting.",
+    buddhaParagraph2: "We cannot always choose what happens, but we can take a few seconds to understand what is happening inside us.",
+    buddhaParagraph3: "That brief pause does not solve everything, although it is often enough to make a slightly clearer decision.",
+    bipedalityParagraph1: "Walking on two legs seems simple until you stop to think about everything it coordinates.",
+    bipedalityParagraph2: "Every step is a small correction of balance. Maybe many difficult tasks work the same way: moving forward does not mean doing everything perfectly, but adjusting as we continue.",
+    bipedalityParagraph3: "I like that idea because it makes progress feel less dramatic and more ordinary.",
+    oyasumiParagraph1: "Some days, resting also feels like another task waiting to be completed.",
+    oyasumiParagraph2: "I am trying to end the day without turning every minute into another opportunity to produce something. Sometimes a timely “oyasumi” is exactly what is needed.",
+    oyasumiParagraph3: "Tomorrow can always begin with a little more clarity if we let the night be only night.",
     contactImageAlt: "Contact gif",
     aboutIntro: "Eduardo Howard Ezequiel Pavon is a software engineer who, alongside his profession, runs his own companies. He is currently studying Mechanical Engineering and University Programming at the National University of La Plata (UNLP).",
     aboutBody: "Outside of work, he enjoys running, reading, and making videos for his channel under the name ",
@@ -316,6 +381,7 @@ const translations = {
     gearLink: "Gear",
     faqLink: "FAQ",
     contactLink: "Contact",
+    thoughtsLink: "Thoughts",
     madeBy: "made by",
     gearDeskSetupTitle: "Desk setup",
     gearContentCreationTitle: "Content creation",
@@ -417,6 +483,74 @@ function configurarNavegacionLanding() {
   }, { rootMargin: "-20% 0px -65%", threshold: [0.1, 0.4, 0.75] });
 
   sections.forEach((section) => observer.observe(section));
+}
+
+function configurarPensamientos() {
+  const tabs = document.querySelectorAll("[data-thoughts-filter]");
+  const items = document.querySelectorAll("[data-thoughts-category]");
+  if (!tabs.length || !items.length) return;
+
+  ["bipedality", "oyasumi"].forEach((id) => {
+    document.querySelector(`[data-thoughts-category] a[href*="id=${id}"]`)
+      ?.closest("[data-thoughts-category]")?.remove();
+  });
+
+  const filterThoughts = (category) => {
+    tabs.forEach((tab) => {
+      const isActive = tab.getAttribute("data-thoughts-filter") === category;
+      tab.classList.toggle("is-active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+    });
+    items.forEach((item) => {
+      item.classList.toggle("is-hidden", item.getAttribute("data-thoughts-category") !== category);
+    });
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => filterThoughts(tab.getAttribute("data-thoughts-filter")));
+  });
+  filterThoughts("daily");
+}
+
+async function configurarThoughtDetail() {
+  const title = document.getElementById("thought-title");
+  const date = document.getElementById("thought-date");
+  const content = document.getElementById("thought-content");
+  if (!title || !date || !content) return;
+
+  const id = new URLSearchParams(window.location.search).get("id");
+  if (!id) {
+    title.textContent = "Pensamiento no encontrado";
+    return;
+  }
+
+  try {
+    const thoughts = window.thoughtsData || [];
+    const thought = thoughts.find((item) => item.id === id);
+    if (!thought) throw new Error("Publicación no encontrada");
+
+    const language = currentLang === "en" ? "en" : "es";
+    const simpleTitles = {
+      "mi-primer-diario": { es: "Cubo", en: "Cube" },
+      "cambrian-explosion": { es: "Explosión", en: "Explosion" },
+      meditations: { es: "Meditaciones", en: "Meditations" },
+      "mans-search-for-meaning": { es: "Sentido", en: "Meaning" }
+    };
+    const displayTitle = simpleTitles[id] || thought.title;
+    title.textContent = displayTitle[language] || displayTitle.es;
+    document.title = `${title.textContent} - Howieze`;
+    date.textContent = thought.date;
+    date.dateTime = thought.date;
+    content.replaceChildren(...(thought.content[language] || thought.content.es).map((paragraph) => {
+      const element = document.createElement("p");
+      element.textContent = paragraph;
+      return element;
+    }));
+  } catch (error) {
+    title.textContent = "No se pudo cargar la publicación";
+    content.replaceChildren();
+    console.error(error);
+  }
 }
 
 // Reproductor mínimo: reproducir/detener y activar/silenciar volumen.
@@ -523,6 +657,8 @@ window.addEventListener("DOMContentLoaded", () => {
   setLanguage(currentLang);
   configurarNavegacionLanding();
   configurarReproductor();
+  configurarPensamientos();
+  configurarThoughtDetail();
 });
 
 

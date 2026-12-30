@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style/index.css">
+  <link rel="icon" href="../img/Spartan.ico" type="image/x-icon">
+  <title data-i18n-title="pageTitleThoughts">Pensamientos - Howieze</title>
+</head>
+<body class="body internal-page">
+  <div class="site-wrap">
+    <header class="retro-header">
+      <div class="header-info">
+        <div class="language-switcher" aria-label="Selector de idioma">
+          <button class="language-button flag-argentina" type="button" data-lang="es" aria-label="Español" title="Español" aria-pressed="true"></button>
+          <button class="language-button flag-usa" type="button" data-lang="en" aria-label="English" title="English" aria-pressed="false"></button>
+        </div>
+        <div class="music-player" aria-label="Reproductor de música">
+          <button class="music-play" type="button" aria-label="Reproducir música">▶</button>
+          <button class="music-volume" type="button" aria-label="Activar o silenciar volumen">🔊</button>
+          <input class="music-volume-control" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volumen" aria-hidden="true" tabindex="-1">
+          <audio id="site-audio" preload="metadata" loop>
+            <source src="../Mp3/Magic.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+    </header>
+    <div class="retro-layout">
+      <aside class="side-nav">
+        <h2>Eduardo Pavon</h2>
+        <nav aria-label="Navegación principal">
+          <a href="home.html" data-i18n="homeLink">Inicio</a>
+          <a href="about.html" data-i18n="aboutLink">Sobre mí</a>
+          <a href="gear.html" data-i18n="gearLink">Equipo</a>
+          <a class="selected" href="thoughts.html" data-i18n="thoughtsLink">Pensamientos</a>
+          <a href="faq.html" data-i18n="faqLink">Preguntas</a>
+          <a href="contact.html" data-i18n="contactLink">Contacto</a>
+        </nav>
+      </aside>
+      <main class="main-column internal-content thoughts-content">
+        <p class="page-kicker" data-i18n="thoughtsKicker">thoughts / pensamientos</p>
+        <section aria-labelledby="thoughts-title">
+          <h1 id="thoughts-title" data-i18n="thoughtsTitle">Pensamientos</h1>
+          <div class="thoughts-tabs" role="tablist" aria-label="Categorías">
+            <button class="thoughts-tab is-active" type="button" role="tab" aria-selected="true" data-thoughts-filter="daily" data-i18n="thoughtsDaily">Daily</button>
+            <button class="thoughts-tab" type="button" role="tab" aria-selected="false" data-thoughts-filter="books" data-i18n="thoughtsBooks">Books</button>
+          </div>
+          <div class="thoughts-list">
+            <article class="thought-item" data-thoughts-category="daily">
+              <time datetime="2026-12-09">20261209</time><a href="thought.html?id=mi-primer-diario" data-i18n="thoughtDaily1">mi-primer-diario</a>
+            </article>
+            <article class="thought-item" data-thoughts-category="daily">
+              <time datetime="2026-12-08">20261208</time><a href="thought.html?id=cambrian-explosion" data-i18n="thoughtDaily2">A cambrian explosion</a>
+            </article>
+            <article class="thought-item" data-thoughts-category="daily">
+              <time datetime="2026-03-30">20260330</time><a href="thought.html?id=buddha" data-i18n="thoughtDaily3">mamá</a>
+            </article>
+            <article class="thought-item" data-thoughts-category="daily">
+              <time datetime="2026-03-27">20260327</time><a href="thought.html?id=bipedality" data-i18n="thoughtDaily4">Bipedality</a>
+            </article>
+            <article class="thought-item" data-thoughts-category="daily">
+              <time datetime="2026-03-24">20260324</time><a href="thought.html?id=oyasumi" data-i18n="thoughtDaily5">Oyasumi</a>
+            </article>
+            <article class="thought-item" data-thoughts-category="books">
+              <time datetime="2026-03-20">20260320</time><span data-i18n="thoughtBook1">Meditations — Marcus Aurelius</span>
+            </article>
+            <article class="thought-item" data-thoughts-category="books">
+              <time datetime="2026-03-13">20260313</time><span data-i18n="thoughtBook2">Man's Search for Meaning — Viktor Frankl</span>
+            </article>
+            <article class="thought-item" data-thoughts-category="books">
+              <time datetime="2026-03-06">20260306</time><span data-i18n="thoughtBook3">Sapiens — Yuval Noah Harari</span>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

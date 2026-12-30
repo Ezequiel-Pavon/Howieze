@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style/index.css">
+  <link rel="icon" href="../img/Spartan.ico" type="image/x-icon">
+  <title>Pensamiento - Howieze</title>
+</head>
+<body class="body internal-page">
+  <div class="site-wrap">
+    <header class="retro-header">
+      <div class="header-info">
+        <div class="language-switcher" aria-label="Selector de idioma">
+          <button class="language-button flag-argentina" type="button" data-lang="es" aria-label="Español" title="Español" aria-pressed="true"></button>
+          <button class="language-button flag-usa" type="button" data-lang="en" aria-label="English" title="English" aria-pressed="false"></button>
+        </div>
+        <div class="music-player" aria-label="Reproductor de música">
+          <button class="music-play" type="button" aria-label="Reproducir música">▶</button>
+          <button class="music-volume" type="button" aria-label="Activar o silenciar volumen">🔊</button>
+          <input class="music-volume-control" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volumen" aria-hidden="true" tabindex="-1">
+          <audio id="site-audio" preload="metadata" loop><source src="../Mp3/Magic.mp3" type="audio/mpeg"></audio>
+        </div>
+      </div>
+    </header>
+    <div class="retro-layout">
+      <aside class="side-nav">
+        <h2>Eduardo Pavon</h2>
+        <nav aria-label="Navegación principal">
+          <a href="home.html" data-i18n="homeLink">Inicio</a>
+          <a href="about.html" data-i18n="aboutLink">Sobre mí</a>
+          <a href="gear.html" data-i18n="gearLink">Equipo</a>
+          <a class="selected" href="thoughts.html" data-i18n="thoughtsLink">Pensamientos</a>
+          <a href="faq.html" data-i18n="faqLink">Preguntas</a>
+          <a href="contact.html" data-i18n="contactLink">Contacto</a>
+        </nav>
+      </aside>
+      <main class="main-column internal-content">
+        <article class="thought-entry" id="thought-entry" aria-live="polite">
+          <a class="thought-back" href="thoughts.html">← <span data-i18n="thoughtsTitle">Pensamientos</span></a>
+          <h1 id="thought-title">Cargando…</h1>
+          <time id="thought-date"></time>
+          <div id="thought-content"></div>
+        </article>
+      </main>
+    </div>
+  </div>
+  <script src="../data/thoughts-data.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

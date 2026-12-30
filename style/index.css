@@ -855,6 +855,110 @@ html { scroll-behavior: smooth; }
   pointer-events: auto;
 }
 
+.thoughts-content section {
+  width: min(100%, 620px);
+}
+
+.thoughts-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+
+.thoughts-tab {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: color .3s ease, font-weight .3s ease;
+}
+
+.thoughts-tab:hover,
+.thoughts-tab.is-active {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.thoughts-tab:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.thoughts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.thought-item {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 0;
+  align-items: baseline;
+}
+
+.thought-item time {
+  color: var(--muted, #6f6f6f);
+  font-size: .9em;
+}
+
+.thought-item a {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color .3s ease, font-weight .3s ease;
+}
+
+.thought-item a:hover {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.thought-entry {
+  width: min(100%, 650px);
+}
+
+.thought-entry .thought-back {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+.thought-entry .thought-back:hover {
+  color: var(--blue);
+}
+
+.thought-entry time {
+  display: block;
+  margin-bottom: 26px;
+  color: var(--muted, #6f6f6f);
+  font-size: .9em;
+}
+
+.thought-entry h1 {
+  margin-bottom: 26px;
+}
+
+.thought-entry p {
+  max-width: 620px;
+  margin: 0 0 22px;
+  line-height: 1.75;
+}
+
+.thought-item.is-hidden {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .thought-item {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+}
+
 .side-nav nav a.selected {
   margin-left: -6px;
   padding: 1px 6px;
@@ -1195,5 +1299,52 @@ html { scroll-behavior: smooth; }
   margin-left: 0;
   padding: 1px 6px;
   border: 1px solid var(--ink);
+}
+
+/* Misma respuesta lenta del nav para todos los elementos interactivos. */
+.site-wrap a,
+.site-wrap button {
+  text-shadow: 0 0 0 transparent;
+  transition: color .45s ease, text-shadow .45s ease, opacity .45s ease,
+    transform .45s ease, filter .45s ease, font-weight .45s ease;
+}
+
+.site-wrap a:hover,
+.site-wrap button:hover {
+  text-shadow: .35px 0 currentColor, -.35px 0 currentColor;
+}
+
+/* Las redes conservan su brillo de marca, también con la transición lenta. */
+.internal-content .social-youtube:hover {
+  text-shadow: 0 0 8px rgb(255 0 0 / 35%);
+}
+
+.internal-content .social-pinterest:hover {
+  text-shadow: 0 0 8px rgb(230 0 35 / 35%);
+}
+
+.internal-content .social-linkedin:hover {
+  text-shadow: 0 0 8px rgb(10 102 194 / 35%);
+}
+
+/* Thoughts utiliza exactamente la misma animación tipográfica del nav. */
+.thoughts-content a,
+.thoughts-content button {
+  text-shadow: 0 0 0 transparent;
+  transition: text-shadow 0.45s ease !important;
+}
+
+.thoughts-content a:hover,
+.thoughts-content button:hover {
+  text-shadow: 0.35px 0 currentColor, -0.35px 0 currentColor !important;
+}
+
+.thoughts-content .thought-item a:hover {
+  font-weight: normal;
+}
+
+.thoughts-content .thoughts-tab:hover,
+.thoughts-content .thoughts-tab.is-active {
+  font-weight: normal;
 }
 
