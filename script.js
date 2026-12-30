@@ -414,6 +414,7 @@ function detectPreferredLanguage() {
 }
 
 let currentLang = detectPreferredLanguage();
+let currentThoughtsCategory = "daily";
 
 // Aplica los textos correspondientes según el idioma activo.
 function setLanguage(lang) {
@@ -457,6 +458,8 @@ function setLanguage(lang) {
     button.classList.toggle("active", isActive);
     button.setAttribute("aria-pressed", String(isActive));
   });
+
+  renderThoughtsList();
 }
 
 // Alterna entre español e inglés al hacer click en el botón.
@@ -485,7 +488,34 @@ function configurarNavegacionLanding() {
   sections.forEach((section) => observer.observe(section));
 }
 
+function renderThoughtsList() {
+  const list = document.querySelector(".thoughts-list");
+  if (!list || !Array.isArray(window.thoughtsData)) return;
+
+  const language = currentLang === "en" ? "en" : "es";
+  list.replaceChildren(...window.thoughtsData.map((thought) => {
+    const article = document.createElement("article");
+    article.className = "thought-item";
+    article.setAttribute("data-thoughts-category", thought.category);
+    article.classList.toggle("is-hidden", thought.category !== currentThoughtsCategory);
+
+    const date = document.createElement("time");
+    date.dateTime = thought.date;
+    date.textContent = thought.date.replaceAll("-", "");
+
+    const title = document.createElement(thought.category === "books" ? "span" : "a");
+    title.textContent = thought.title[language] || thought.title.es;
+    if (thought.category !== "books") {
+      title.href = `thought.html?id=${encodeURIComponent(thought.id)}`;
+    }
+
+    article.append(date, title);
+    return article;
+  }));
+}
+
 function configurarPensamientos() {
+  renderThoughtsList();
   const tabs = document.querySelectorAll("[data-thoughts-filter]");
   const items = document.querySelectorAll("[data-thoughts-category]");
   if (!tabs.length || !items.length) return;
@@ -496,12 +526,14 @@ function configurarPensamientos() {
   });
 
   const filterThoughts = (category) => {
+    currentThoughtsCategory = category;
+    renderThoughtsList();
     tabs.forEach((tab) => {
       const isActive = tab.getAttribute("data-thoughts-filter") === category;
       tab.classList.toggle("is-active", isActive);
       tab.setAttribute("aria-selected", String(isActive));
     });
-    items.forEach((item) => {
+    document.querySelectorAll("[data-thoughts-category]").forEach((item) => {
       item.classList.toggle("is-hidden", item.getAttribute("data-thoughts-category") !== category);
     });
   };
@@ -530,14 +562,7 @@ async function configurarThoughtDetail() {
     if (!thought) throw new Error("Publicación no encontrada");
 
     const language = currentLang === "en" ? "en" : "es";
-    const simpleTitles = {
-      "mi-primer-diario": { es: "Cubo", en: "Cube" },
-      "cambrian-explosion": { es: "Explosión", en: "Explosion" },
-      meditations: { es: "Meditaciones", en: "Meditations" },
-      "mans-search-for-meaning": { es: "Sentido", en: "Meaning" }
-    };
-    const displayTitle = simpleTitles[id] || thought.title;
-    title.textContent = displayTitle[language] || displayTitle.es;
+    title.textContent = thought.title[language] || thought.title.es;
     document.title = `${title.textContent} - Howieze`;
     date.textContent = thought.date;
     date.dateTime = thought.date;

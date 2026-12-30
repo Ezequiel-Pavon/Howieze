@@ -1,0 +1,5 @@
+# Entorno local de Python
+.venv/
+
+# Configuración local de VS Code
+.vscode/
