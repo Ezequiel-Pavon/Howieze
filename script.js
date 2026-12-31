@@ -493,21 +493,52 @@ function renderThoughtsList() {
   if (!list || !Array.isArray(window.thoughtsData)) return;
 
   const language = currentLang === "en" ? "en" : "es";
+  list.classList.toggle("is-book-grid", currentThoughtsCategory === "books");
   list.replaceChildren(...window.thoughtsData.map((thought) => {
     const article = document.createElement("article");
     article.className = "thought-item";
     article.setAttribute("data-thoughts-category", thought.category);
     article.classList.toggle("is-hidden", thought.category !== currentThoughtsCategory);
 
+    if (thought.category === "books") {
+      article.classList.add("book-item");
+
+      const titleText = thought.title[language] || thought.title.es;
+      const authorText = thought.author[language] || thought.author.es;
+      const link = document.createElement("a");
+      link.className = "book-card";
+      link.href = thought.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", `${titleText} — ${authorText}`);
+
+      const cover = document.createElement("img");
+      cover.className = "book-cover";
+      cover.src = thought.cover;
+      cover.alt = `Portada de ${titleText}`;
+      cover.loading = "lazy";
+      cover.decoding = "async";
+
+      const title = document.createElement("span");
+      title.className = "book-title";
+      title.textContent = titleText;
+
+      const author = document.createElement("span");
+      author.className = "book-author";
+      author.textContent = authorText;
+
+      link.append(cover, title, author);
+      article.append(link);
+      return article;
+    }
+
     const date = document.createElement("time");
     date.dateTime = thought.date;
     date.textContent = thought.date.replaceAll("-", "");
 
-    const title = document.createElement(thought.category === "books" ? "span" : "a");
+    const title = document.createElement("a");
     title.textContent = thought.title[language] || thought.title.es;
-    if (thought.category !== "books") {
-      title.href = `thought.html?id=${encodeURIComponent(thought.id)}`;
-    }
+    title.href = `thought.html?id=${encodeURIComponent(thought.id)}`;
 
     article.append(date, title);
     return article;

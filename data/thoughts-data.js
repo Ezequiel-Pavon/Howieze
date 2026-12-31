@@ -7,9 +7,46 @@ window.thoughtsData = [
   { id: "bipedality", category: "daily", date: "20260327", title: { es: "Bipedalidad", en: "Bipedality" }, content: { es: ["Caminar sobre dos piernas parece una habilidad simple hasta que uno se detiene a pensar en todo lo que coordina.", "Cada paso es una pequeña corrección de equilibrio. Tal vez muchas tareas difíciles funcionen de la misma forma: avanzar no significa hacerlo perfecto, sino ajustar el movimiento mientras seguimos.", "Me gusta esa idea porque convierte el progreso en algo menos dramático y más cotidiano."], en: ["Walking on two legs seems simple until you stop to think about everything it coordinates.", "Every step is a small correction of balance. Maybe many difficult tasks work the same way: moving forward does not mean doing everything perfectly, but adjusting as we continue.", "I like that idea because it makes progress feel less dramatic and more ordinary."] } },
   { id: "oyasumi", category: "daily", date: "20260324", title: { es: "Oyasumi", en: "Oyasumi" }, content: { es: ["Hay días en los que descansar también se siente como una tarea pendiente.", "Estoy intentando cerrar el día sin convertir cada minuto en otra oportunidad para producir algo. A veces un ‘oyasumi’ a tiempo es exactamente lo que hace falta.", "Mañana siempre puede empezar con un poco más de claridad si dejamos que la noche sea solamente noche."], en: ["Some days, resting also feels like another task waiting to be completed.", "I am trying to end the day without turning every minute into another opportunity to produce something. Sometimes a timely ‘oyasumi’ is exactly what is needed.", "Tomorrow can always begin with a little more clarity if we let the night be only night."] } },
   //Books
-  { id: "meditations", category: "books", date: "20260320", title: { es: "Meditaciones — Marco Aurelio", en: "Meditations — Marcus Aurelius" }, content: { es: ["Una recomendación para volver a lo esencial y observar con más calma aquello que sí podemos controlar."], en: ["A recommendation for returning to what matters and calmly observing what we can actually control."] } },
-  { id: "mans-search-for-meaning", category: "books", date: "20260313", title: { es: "El hombre en busca de sentido — Viktor Frankl", en: "Man's Search for Meaning — Viktor Frankl" }, content: { es: ["Un libro intenso sobre resiliencia, propósito y la forma en que construimos sentido incluso en circunstancias difíciles."], en: ["An intense book about resilience, purpose, and how we build meaning even in difficult circumstances."] } },
-  { id: "sapiens", category: "books", date: "20260306", title: { es: "Sapiens — Yuval Noah Harari", en: "Sapiens — Yuval Noah Harari" }, content: { es: ["Una mirada amplia a la historia de nuestra especie y a las ideas que organizan las sociedades."], en: ["A broad look at the history of our species and the ideas that organize societies."] } }
+  {
+    id: "surely-youre-joking-mr-feynman",
+    category: "books",
+    title: { es: "Surely You're Joking, Mr. Feynman!", en: "Surely You're Joking, Mr. Feynman!" },
+    author: { es: "Richard P. Feynman", en: "Richard P. Feynman" },
+    cover: "../img/books/_Surely You're Joking, Mr_ Feynman!__ Adventures of a Curious Character.jpg",
+    url: "https://www.audible.com/pd/Surely-Youre-Joking-Mr-Feynman-Audiobook/B002V5D7IE"
+  },
+  {
+    id: "discurso-del-metodo",
+    category: "books",
+    title: { es: "Discurso del método", en: "Discourse on the Method" },
+    author: { es: "René Descartes (narrado por Artur Mas)", en: "René Descartes (narrated by Artur Mas)" },
+    cover: "../img/books/El discurso del método _ René Descartes; traducción_ Jorge Carrier Vélez.jpg",
+    url: "https://www.audible.com/pd/Discurso-del-Metodo-Audiobook/B085F37HCY"
+  },
+  {
+    id: "relato-de-un-naufrago",
+    category: "books",
+    title: { es: "Relato de un náufrago", en: "The Story of a Shipwrecked Sailor" },
+    author: { es: "Gabriel García Márquez", en: "Gabriel García Márquez" },
+    cover: "../img/books/Libro_ Relato de un Náufrago de Gabriel García Márquez - ElResumen_com.jpg",
+    url: "https://www.audible.com.au/pd/Relato-de-un-naufrago-The-Story-of-a-Shipwrecked-Sailor-Audiobook/8439735499"
+  },
+  {
+    id: "el-poder-de-los-habitos",
+    category: "books",
+    title: { es: "El poder de los hábitos", en: "The Power of Habit" },
+    author: { es: "Charles Duhigg", en: "Charles Duhigg" },
+    cover: "../img/books/El Poder De Los Hábitos ( Pdfdrive ).jpg",
+    url: "https://audible.com/pd/El-poder-de-los-habitos-The-Power-of-Habit-Audiobook/8417664777"
+  },
+  {
+    id: "make-something-wonderful",
+    category: "books",
+    title: { es: "Make Something Wonderful", en: "Make Something Wonderful" },
+    author: { es: "Steve Jobs", en: "Steve Jobs" },
+    cover: "../img/books/Make Something Wonderful.jpg",
+    url: "https://book.stevejobsarchive.com/"
+  }
 
 ];
 
