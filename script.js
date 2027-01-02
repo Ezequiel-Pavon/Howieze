@@ -460,6 +460,7 @@ function setLanguage(lang) {
   });
 
   renderThoughtsList();
+  configurarThoughtDetail();
 }
 
 // Alterna entre español e inglés al hacer click en el botón.
@@ -564,6 +565,7 @@ function configurarPensamientos() {
   });
 
   const list = document.querySelector(".thoughts-list");
+  const transitionDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 110 : 180;
   let filterTimeout = 0;
   const applyCategory = (category) => {
     currentThoughtsCategory = category;
@@ -595,7 +597,7 @@ function configurarPensamientos() {
       applyCategory(category);
       list.classList.remove("is-transitioning");
       filterTimeout = 0;
-    }, 110);
+    }, transitionDuration;
   };
 
   tabs.forEach((tab) => {
@@ -776,7 +778,6 @@ window.addEventListener("DOMContentLoaded", () => {
   configurarNavegacionLanding();
   configurarReproductor();
   configurarPensamientos();
-  configurarThoughtDetail();
 });
 
 

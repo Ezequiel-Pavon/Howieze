@@ -917,7 +917,7 @@ html { scroll-behavior: smooth; }
   display: flex;
   flex-direction: column;
   gap: 7px;
-  transition: opacity .11s ease;
+  transition: opacity .18s ease-in-out;
 }
 
 .thoughts-list.is-transitioning {
