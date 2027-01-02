@@ -10,11 +10,21 @@
 
 * { box-sizing: border-box; }
 
+@keyframes page-transition-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 html {
   min-width: 320px;
   scrollbar-width: none;
   -ms-overflow-style: none;
   overscroll-behavior-x: none;
+  transition: opacity .22s ease-out;
+}
+
+html.is-page-leaving {
+  opacity: 0;
 }
 
 html::-webkit-scrollbar,
@@ -35,6 +45,10 @@ body,
   font-family: var(--serif);
   font-size: 16px;
   line-height: 1.45;
+}
+
+body {
+  animation: page-transition-in .3s ease-in both;
 }
 
 img {
@@ -131,10 +145,11 @@ a:hover { text-decoration: none; }
   color: var(--blue);
   text-decoration: none;
   text-shadow: 0 0 0 transparent;
-  transition: text-shadow 0.45s ease;
+  transition: color .3s ease, text-shadow .45s ease;
 }
 
 .side-nav nav a:hover {
+  color: #110f0d;
   text-decoration: none;
   text-shadow: 0.35px 0 currentColor, -0.35px 0 currentColor;
 }
@@ -867,8 +882,8 @@ html { scroll-behavior: smooth; }
 }
 
 .thoughts-tab {
-  padding: 0;
-  border: 0;
+  padding: 1px 6px;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -882,15 +897,31 @@ html { scroll-behavior: smooth; }
   font-weight: 600;
 }
 
+.thoughts-tab.is-active {
+  border-color: var(--ink);
+}
+
 .thoughts-tab:focus-visible {
   outline: 1px solid var(--ink);
   outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-page-leaving { transition-duration: .22s !important; }
+  body { animation-duration: .3s !important; }
+  .thoughts-list { transition-duration: .11s !important; }
+  .side-nav nav a { transition: color .3s ease, text-shadow .45s ease !important; }
 }
 
 .thoughts-list {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  transition: opacity .11s ease;
+}
+
+.thoughts-list.is-transitioning {
+  opacity: 0;
 }
 
 .thoughts-list.is-book-grid {
@@ -917,13 +948,31 @@ html { scroll-behavior: smooth; }
   text-decoration: none;
 }
 
-.book-cover {
-  display: block;
+.book-cover-frame {
+  position: relative;
+  box-sizing: border-box;
   width: 100%;
   aspect-ratio: 2 / 3;
+  padding: 10px;
   border: 1px solid var(--line);
-  background: var(--paper);
-  object-fit: contain;
+  background: #fff;
+  overflow: hidden;
+}
+
+.book-cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 72%;
+  height: 74%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+.book-cover--reference {
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
 }
 
 .book-title,
@@ -1381,7 +1430,7 @@ html { scroll-behavior: smooth; }
 .thoughts-content a,
 .thoughts-content button {
   text-shadow: 0 0 0 transparent;
-  transition: text-shadow 0.45s ease !important;
+  transition: color 0.45s ease, text-shadow 0.45s ease !important;
 }
 
 .thoughts-content a:hover,

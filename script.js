@@ -512,12 +512,19 @@ function renderThoughtsList() {
       link.rel = "noopener noreferrer";
       link.setAttribute("aria-label", `${titleText} — ${authorText}`);
 
+      const coverFrame = document.createElement("div");
+      coverFrame.className = "book-cover-frame";
+
       const cover = document.createElement("img");
       cover.className = "book-cover";
+      if (thought.id === "surely-youre-joking-mr-feynman") {
+        cover.classList.add("book-cover--reference");
+      }
       cover.src = thought.cover;
       cover.alt = `Portada de ${titleText}`;
       cover.loading = "lazy";
       cover.decoding = "async";
+      coverFrame.append(cover);
 
       const title = document.createElement("span");
       title.className = "book-title";
@@ -527,7 +534,7 @@ function renderThoughtsList() {
       author.className = "book-author";
       author.textContent = authorText;
 
-      link.append(cover, title, author);
+      link.append(coverFrame, title, author);
       article.append(link);
       return article;
     }
@@ -556,7 +563,9 @@ function configurarPensamientos() {
       ?.closest("[data-thoughts-category]")?.remove();
   });
 
-  const filterThoughts = (category) => {
+  const list = document.querySelector(".thoughts-list");
+  let filterTimeout = 0;
+  const applyCategory = (category) => {
     currentThoughtsCategory = category;
     renderThoughtsList();
     tabs.forEach((tab) => {
@@ -567,6 +576,26 @@ function configurarPensamientos() {
     document.querySelectorAll("[data-thoughts-category]").forEach((item) => {
       item.classList.toggle("is-hidden", item.getAttribute("data-thoughts-category") !== category);
     });
+  };
+
+  const filterThoughts = (category) => {
+    if (filterTimeout) {
+      window.clearTimeout(filterTimeout);
+      filterTimeout = 0;
+    }
+
+    if (!list || category === currentThoughtsCategory) {
+      applyCategory(category);
+      list?.classList.remove("is-transitioning");
+      return;
+    }
+
+    list.classList.add("is-transitioning");
+    filterTimeout = window.setTimeout(() => {
+      applyCategory(category);
+      list.classList.remove("is-transitioning");
+      filterTimeout = 0;
+    }, 110);
   };
 
   tabs.forEach((tab) => {
@@ -704,11 +733,44 @@ function protegerImagenes() {
 }
 
 // Se ejecuta cuando la página ya está lista para modificar el DOM.
+function configurarTransicionPaginas() {
+  const nav = document.querySelector(".side-nav nav");
+  if (!nav) return;
+
+  let navigationPending = false;
+  nav.addEventListener("click", (event) => {
+    const clickedElement = event.target instanceof Element ? event.target : null;
+    const link = clickedElement?.closest("a[href]");
+    if (!link || !nav.contains(link)) return;
+
+    if (navigationPending) {
+      event.preventDefault();
+      return;
+    }
+
+    if (
+      event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey || link.hasAttribute("download") ||
+      (link.target && link.target !== "_self")
+    ) return;
+
+    const destination = new URL(link.href, window.location.href);
+    if (destination.origin !== window.location.origin ||
+      (destination.pathname === window.location.pathname && destination.search === window.location.search)) return;
+
+    event.preventDefault();
+    navigationPending = true;
+    document.documentElement.classList.add("is-page-leaving");
+    window.setTimeout(() => window.location.assign(destination.href), 220);
+  });
+}
+
 window.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.addEventListener("click", () => setLanguage(button.getAttribute("data-lang")));
   });
   protegerImagenes();
+  configurarTransicionPaginas();
   setDailyHeroImage();
   setLanguage(currentLang);
   configurarNavegacionLanding();
