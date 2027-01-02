@@ -40,43 +40,17 @@
       <main class="main-column internal-content thoughts-content">
         <p class="page-kicker" data-i18n="thoughtsKicker">thoughts / reflexiones</p>
         <section aria-labelledby="thoughts-title">
-          <h1 id="thoughts-title" data-i18n="thoughtsTitle">Pensamientos</h1>
+          <h1 id="thoughts-title" data-i18n="thoughtsTitle">Reflexiones</h1>
           <div class="thoughts-tabs" role="tablist" aria-label="Categorías">
             <button class="thoughts-tab is-active" type="button" role="tab" aria-selected="true" data-thoughts-filter="daily" data-i18n="thoughtsDaily">Daily</button>
             <button class="thoughts-tab" type="button" role="tab" aria-selected="false" data-thoughts-filter="books" data-i18n="thoughtsBooks">Books</button>
           </div>
-          <div class="thoughts-list">
-            <article class="thought-item" data-thoughts-category="daily">
-              <time datetime="2026-12-09">20261209</time><a href="thought.html?id=mi-primer-diario" data-i18n="thoughtDaily1">mi-primer-diario</a>
-            </article>
-            <article class="thought-item" data-thoughts-category="daily">
-              <time datetime="2026-12-08">20261208</time><a href="thought.html?id=cambrian-explosion" data-i18n="thoughtDaily2">A cambrian explosion</a>
-            </article>
-            <article class="thought-item" data-thoughts-category="daily">
-              <time datetime="2026-03-30">20260330</time><a href="thought.html?id=buddha" data-i18n="thoughtDaily3">mamá</a>
-            </article>
-            <article class="thought-item" data-thoughts-category="daily">
-              <time datetime="2026-03-27">20260327</time><a href="thought.html?id=bipedality" data-i18n="thoughtDaily4">Bipedality</a>
-            </article>
-            <article class="thought-item" data-thoughts-category="daily">
-              <time datetime="2026-03-24">20260324</time><a href="thought.html?id=oyasumi" data-i18n="thoughtDaily5">Oyasumi</a>
-            </article>
-            <article class="thought-item" data-thoughts-category="books">
-              <time datetime="2026-03-20">20260320</time><span data-i18n="thoughtBook1">Meditations — Marcus Aurelius</span>
-            </article>
-            <article class="thought-item" data-thoughts-category="books">
-              <time datetime="2026-03-13">20260313</time><span data-i18n="thoughtBook2">Man's Search for Meaning — Viktor Frankl</span>
-            </article>
-            <article class="thought-item" data-thoughts-category="books">
-              <time datetime="2026-03-06">20260306</time><span data-i18n="thoughtBook3">Sapiens — Yuval Noah Harari</span>
-            </article>
-          </div>
+          <div class="thoughts-list" id="thoughts-list" aria-live="polite"></div>
         </section>
       </main>
     </div>
   </div>
   <script src="../data/thoughts-data.js"></script>
   <script src="../script.js"></script>
-
 </body>
 </html>
