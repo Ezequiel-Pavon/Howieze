@@ -52,6 +52,44 @@ window.thoughtsData = [
     author: { es: "Steve Jobs", en: "Steve Jobs" },
     cover: "../img/books/Make Something Wonderful.jpg",
     url: "https://book.stevejobsarchive.com/"
+  },
+
+  // Add heroes here with a localized title and an image from ../img/heros/.
+  {
+    id: "alain-delon",
+    category: "heroes",
+    title: { es: "Alain Delon", en: "Alain Delon" },
+    image: "../img/heros/Alain Delon.jpg"
+  },
+  {
+    id: "richard-feynman",
+    category: "heroes",
+    title: { es: "Richard P. Feynman", en: "Richard P. Feynman" },
+    image: "../img/heros/Feynman.jpg"
+  },
+  {
+    id: "james-dean",
+    category: "heroes",
+    title: { es: "James Dean", en: "James Dean" },
+    image: "../img/heros/James.jpg"
+  },
+  {
+    id: "jose-de-san-martin",
+    category: "heroes",
+    title: { es: "José de San Martín", en: "José de San Martín" },
+    image: "../img/heros/Libertador.jpg"
+  },
+  {
+    id: "lionel-messi",
+    category: "heroes",
+    title: { es: "Lionel Messi", en: "Lionel Messi" },
+    image: "../img/heros/Messi.jpg"
+  },
+  {
+    id: "manuel-esteve-guerrero",
+    category: "heroes",
+    title: { es: "Manuel Esteve Guerrero", en: "Manuel Esteve Guerrero" },
+    image: "../img/heros/Manuel Esteve Guerrero.jpg"
   }
 
 ];

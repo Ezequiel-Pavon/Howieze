@@ -104,6 +104,7 @@ const translations = {
     thoughtsTitle: "Reflexiones",
     thoughtsDaily: "Diario",
     thoughtsBooks: "Libros",
+    thoughtsHeroes: "Héroes",
     aboutIntro: "Eduardo Howard Ezequiel Pavon es un ingeniero de software que, a la par de su profesión, dirige sus propias empresas. Actualmente estudia Ingeniería Mecánica y Analista Programador en la Universidad Nacional de La Plata (UNLP).",
     aboutBody: "Fuera del trabajo, le gusta salir a correr, leer y hacer videos para su canal bajo su nombre ",
     aboutChannel: "Howieze",
@@ -167,6 +168,7 @@ const translations = {
     thoughtsTitle: "Thoughts",
     thoughtsDaily: "Daily",
     thoughtsBooks: "Books",
+    thoughtsHeroes: "Heroes",
     aboutIntro: "Eduardo Howard Ezequiel Pavon is a software engineer who, alongside his profession, runs his own companies. He is currently studying Mechanical Engineering and University Programming at the National University of La Plata (UNLP).",
     aboutBody: "Outside of work, he enjoys running, reading, and making videos for his channel under the name ",
     aboutChannel: "Howieze",
@@ -267,7 +269,7 @@ function renderThoughtsList() {
   if (!list || !Array.isArray(window.thoughtsData)) return;
 
   const language = currentLang === "en" ? "en" : "es";
-  list.classList.toggle("is-book-grid", currentThoughtsCategory === "books");
+  list.classList.toggle("is-card-grid", currentThoughtsCategory === "books" || currentThoughtsCategory === "heroes");
   list.replaceChildren(...window.thoughtsData.map((thought) => {
     const article = document.createElement("article");
     article.className = "thought-item";
@@ -310,6 +312,29 @@ function renderThoughtsList() {
 
       link.append(coverFrame, title, author);
       article.append(link);
+      return article;
+    }
+
+    if (thought.category === "heroes") {
+      article.classList.add("hero-item");
+
+      const titleText = thought.title[language] || thought.title.es;
+      const frame = document.createElement("div");
+      frame.className = "hero-portrait-frame";
+
+      const portrait = document.createElement("img");
+      portrait.className = "hero-portrait";
+      portrait.src = thought.image;
+      portrait.alt = `${language === "en" ? "Portrait of" : "Retrato de"} ${titleText}`;
+      portrait.loading = "lazy";
+      portrait.decoding = "async";
+      frame.append(portrait);
+
+      const name = document.createElement("span");
+      name.className = "hero-name";
+      name.textContent = titleText;
+
+      article.append(frame, name);
       return article;
     }
 

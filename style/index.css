@@ -675,7 +675,7 @@ input:focus-visible {
   opacity: 0;
 }
 
-.thoughts-list.is-book-grid {
+.thoughts-list.is-card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px 16px;
@@ -691,6 +691,32 @@ input:focus-visible {
 .thought-item.book-item {
   display: block;
   min-width: 0;
+}
+
+.thought-item.hero-item {
+  display: block;
+  min-width: 0;
+}
+
+.hero-portrait-frame {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--line);
+  background: #fff;
+  overflow: hidden;
+}
+
+.hero-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-name {
+  display: block;
+  margin-top: 8px;
+  line-height: 1.3;
 }
 
 .book-card {
@@ -802,7 +828,7 @@ input:focus-visible {
 }
 
 @media (max-width: 480px) {
-  .thoughts-list.is-book-grid {
+  .thoughts-list.is-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px 12px;
   }
